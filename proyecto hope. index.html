@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>proyecto hope🌻</title>
+
+<style>
+
+:root {
+--gold-bright:#FFEB3B;
+--gold-main:#FFC107;
+--gold-shadow:#E65100;
+--brown-dark:#1B0D07;
+--brown-mid:#3E2723;
+--stem-dark:#1B5E20;
+--leaf-light:#4CAF50;
+
+--beige-ribbon:linear-gradient(135deg,#FFF8E1 0%,#F5F5DC 100%);
+}
+
+body{
+margin:0;
+height:100vh;
+background:radial-gradient(circle at center,#1a1005 0%,#000 100%);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+/* ✨ DESTELLOS (SIN CAMBIOS) */
+#star-container{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+
+.star{
+position:absolute;
+background:radial-gradient(circle,#FFD700 20%,rgba(255,215,0,0.8)50%,transparent 70%);
+border-radius:50%;
+opacity:0;
+filter:blur(.5px);
+box-shadow:0 0 10px rgba(255,215,0,.8);
+animation:float var(--d) ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(105vh) scale(.2);opacity:0;}
+20%{opacity:.9;}
+80%{opacity:.9;}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+
+/* GIRASOL 50% MÁS GRANDE, */
+.flower-scene{
+position:relative;
+z-index:5;
+display:flex;
+flex-direction:column;
+align-items:center;
+filter:drop-shadow(0 0 30px rgba(255,193,7,.4));
+
+/* Bajamos un poco el girasol */
+transform:translateY(-6vh) scale(1.4);
+
+/* Mantiene separación con footer */
+margin-bottom:60px;
+}
+.sunflower-head{
+position:relative;
+width:min(420px,55vw);
+height:min(420px,55vw);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.petals-container{
+position:absolute;
+width:100%;
+height:100%;
+animation:swayMore 6s ease-in-out infinite;
+}
+
+@keyframes swayMore{
+0%,100%{transform:rotate(-3deg);}
+50%{transform:rotate(3deg);}
+}
+
+/* PETALOS */
+.petal{
+position:absolute;
+width:45px;
+height:140px;
+left:50%;
+top:50%;
+transform-origin:center bottom;
+border-radius:50% 50% 10% 10%/80% 80% 20% 20%;
+clip-path:polygon(50% 0%,100% 20%,80% 100%,20% 100%,0% 20%);
+}
+
+.petal.front{
+background:linear-gradient(
+to bottom,
+#FFEB3B 0%,
+#FFD54F 25%,
+#C99500 45%,
+#E67E00 65%,
+#F57C00 80%,
+#E65100 100%
+);
+
+z-index:2;
+
+box-shadow:
+inset 0 -14px 22px rgba(0,0,0,.25),
+inset 0 10px 18px rgba(230,81,0,.55),
+0 0 10px rgba(255,140,0,.5);
+}
+
+
+.petal.back{
+background:linear-gradient(
+to bottom,
+#FFC107 0%,
+#FF9800 80%,
+#E65100 100%
+);
+
+z-index:1;
+filter:brightness(.7);
+}
+
+/* CENTRO */
+.center-circle{
+width:120px;
+height:120px;
+background:radial-gradient(circle,#E65100 10%,#3E2723 50%,#1B0D07 90%);
+border-radius:50%;
+z-index:10;
+border:4px solid #2b1d1a;
+box-shadow:
+inset 0 0 50px rgba(0,0,0,.95),
+0 0 25px rgba(0,0,0,.6);
+position:relative;
+overflow:hidden;
+}
+
+.center-circle::after{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background-image:radial-gradient(#2b1d1a 1px,transparent 1px);
+background-size:6px 6px;
+opacity:.5;
+}
+
+/* TALLO */
+.stem-group{
+position:relative;
+margin-top:-70px; /* sube el tallo */
+display:flex;
+justify-content:center;
+}
+
+.stem{
+width:16px;
+height:95px;
+
+background:
+linear-gradient(
+to right,
+#0b2a0f 0%,
+#145a1f 20%,
+#2E7D32 45%,
+#388E3C 50%,
+#2E7D32 55%,
+#145a1f 80%,
+#0b2a0f 100%
+);
+
+border-radius:8px;
+
+box-shadow:
+inset -3px 0 6px rgba(0,0,0,.45),
+inset 2px 0 4px rgba(255,255,255,.12),
+0 6px 10px rgba(0,0,0,.35);
+
+position:relative;
+overflow:hidden;
+}
+
+/* Textura natural del tallo */
+.stem::before{
+content:"";
+position:absolute;
+top:0;
+left:40%;
+width:2px;
+height:100%;
+background:linear-gradient(
+to bottom,
+transparent,
+rgba(255,255,255,.15),
+transparent
+);
+opacity:.5;
+}
+
+/* Variación orgánica */
+.stem::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+to bottom,
+rgba(0,0,0,.15),
+transparent 30%,
+transparent 70%,
+rgba(0,0,0,.2)
+);
+
+opacity:.5;
+}
+
+.leaf{
+position:absolute;
+width:85px;
+height:48px;
+
+background:
+linear-gradient(
+to bottom right,
+#66BB6A 0%,
+#43A047 25%,
+#2E7D32 50%,
+#1B5E20 75%,
+#0D3B12 100%
+);
+
+border-radius:0 100% 0 100%;
+
+box-shadow:
+inset -6px -6px 10px rgba(0,0,0,.35),
+inset 4px 4px 6px rgba(255,255,255,.12),
+0 6px 12px rgba(0,0,0,.4);
+
+position:absolute;
+overflow:hidden;
+}
+
+/* Nervadura central */
+.leaf::before{
+content:"";
+position:absolute;
+top:0;
+left:45%;
+width:2px;
+height:100%;
+
+background:linear-gradient(
+to bottom,
+rgba(255,255,255,.25),
+rgba(0,0,0,.25)
+);
+
+opacity:.6;
+}
+
+/* Textura natural */
+.leaf::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+to bottom,
+rgba(255,255,255,.08),
+transparent 40%,
+transparent 60%,
+rgba(0,0,0,.15)
+);
+
+opacity:.6;
+}
+
+.leaf.left{left:-75px;top:15px;transform:rotate(-15deg);}
+.leaf.right{right:-75px;top:35px;transform:scaleX(-1) rotate(-15deg);}
+
+
+/* 🐝 ABEJAS */
+.bee-group{
+position:absolute;
+left:4%;
+top:25%;
+display:flex;
+flex-direction:column;
+gap:120px;
+z-index:100;
+}
+
+.actor{
+display:flex;
+align-items:center;
+cursor:pointer;
+transition:all 2.2s cubic-bezier(.19,1,.22,1);
+}
+
+/* CORRECCIÓN: ahora miran derecha */
+.bee{
+font-size:55px;
+filter:drop-shadow(0 5px 12px rgba(0,0,0,.6));
+animation:hover 3s ease-in-out infinite;
+transform: scaleX(-1);
+}
+
+@keyframes hover{
+0%,100%{transform:translateY(0) scaleX(-1);}
+50%{transform:translateY(-18px) scaleX(-1);}
+}
+
+
+/* FICHAS */
+.ribbon{
+width:0;
+opacity:0;
+height:40px;
+background:var(--beige-ribbon);
+color:#3E2723;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+border-radius:20px;
+overflow:hidden;
+transition:all .8s ease;
+margin-left:15px;
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+letter-spacing:1px;
+}
+
+.actor.active .ribbon{
+width:150px;
+opacity:1;
+}
+
+/* MOVIMIENTO */
+.actor.active#esperanza-bee{
+transform:translate(38vw,100px);
+}
+
+.actor.active#herrera-bee{
+transform:translate(38vw,-50px);
+}
+
+
+/* FOOTER */
+.footer-bar{
+position:absolute;
+bottom:0;
+width:100%;
+height:50px;
+background:rgba(0,0,0,.9);
+display:flex;
+justify-content:center;
+align-items:center;
+border-top:1px solid rgba(230,81,0,.5);
+}
+
+.footer-text{
+color:#FFC107;
+font-size:.8rem;
+letter-spacing:3px;
+text-transform:uppercase;
+}
+
+.footer-text{
+color:#FFC107;
+font-size:.8rem;
+letter-spacing:3px;
+text-transform:uppercase;
+}
+
+
+/* ============================= */
+/* 📱 RESPONSIVE DESIGN */
+/* ============================= */
+
+/* Tablets */
+@media (max-width:900px){
+
+.flower-scene{
+transform:translateY(-4vh) scale(1.15);
+margin-bottom:40px;
+}
+
+.sunflower-head{
+width:min(340px,75vw);
+height:min(340px,75vw);
+}
+
+.center-circle{
+width:100px;
+height:100px;
+}
+
+.stem{
+height:85px;
+}
+
+.leaf{
+width:70px;
+height:40px;
+}
+
+.leaf.left{
+left:-60px;
+}
+
+.leaf.right{
+right:-60px;
+}
+
+.bee{
+font-size:45px;
+}
+
+.actor.active#esperanza-bee{
+transform:translate(28vw,80px);
+}
+
+.actor.active#herrera-bee{
+transform:translate(28vw,-40px);
+}
+
+}
+
+
+/* Celulares */
+@media (max-width:600px){
+
+.flower-scene{
+transform:translateY(-2vh) scale(.95);
+margin-bottom:20px;
+}
+
+/* 🔧 CORRECCIÓN DEL TALLO */
+.stem-group{
+margin-top:-35px;
+}
+
+.sunflower-head{
+width:min(280px,85vw);
+height:min(280px,85vw);
+}
+
+.center-circle{
+width:85px;
+height:85px;
+}
+
+.stem{
+height:75px;
+width:14px;
+}
+
+.leaf{
+width:60px;
+height:35px;
+}
+
+.leaf.left{
+left:-50px;
+top:20px;
+}
+
+.leaf.right{
+right:-50px;
+top:35px;
+}
+
+.bee{
+font-size:38px;
+}
+
+.ribbon{
+height:32px;
+font-size:.8rem;
+}
+
+.actor.active#esperanza-bee{
+transform:translate(22vw,70px);
+}
+
+.actor.active#herrera-bee{
+transform:translate(22vw,-35px);
+}
+
+.footer-text{
+font-size:.65rem;
+letter-spacing:2px;
+}
+
+}
+
+/* Celulares pequeños */
+@media (max-width:400px){
+
+.flower-scene{
+transform:translateY(0vh) scale(.85);
+}
+
+.sunflower-head{
+width:90vw;
+height:90vw;
+}
+
+.center-circle{
+width:75px;
+height:75px;
+}
+
+.bee{
+font-size:32px;
+}
+
+.ribbon{
+width:120px;
+font-size:.7rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="star-container"></div>
+
+<div class="flower-scene">
+
+<div class="sunflower-head">
+<div class="petals-container" id="petals"></div>
+<div class="center-circle"></div>
+</div>
+
+<div class="stem-group">
+<div class="stem"></div>
+<div class="leaf left"></div>
+<div class="leaf right"></div>
+</div>
+
+</div>
+
+
+<div class="bee-group">
+
+<div class="actor" id="esperanza-bee" onclick="this.classList.toggle('active')">
+<div class="bee">🐝</div>
+<div class="ribbon">Esperanza</div>
+</div>
+
+<div class="actor" id="herrera-bee" onclick="this.classList.toggle('active')">
+<div class="bee">🐝</div>
+<div class="ribbon">Herrera</div>
+</div>
+
+</div>
+
+
+<div class="footer-bar">
+<div class="footer-text">Esperanza</div>
+</div>
+
+
+<script>
+
+const petalsContainer=document.getElementById('petals');
+const numPetals=24;
+
+for(let i=0;i<numPetals;i++){
+
+const pBack=document.createElement('div');
+pBack.className='petal back';
+pBack.style.transform=`translate(-50%,-100%) rotate(${i*(360/numPetals)+7.5}deg) scale(1.1)`;
+petalsContainer.appendChild(pBack);
+
+const pFront=document.createElement('div');
+pFront.className='petal front';
+pFront.style.transform=`translate(-50%,-100%) rotate(${i*(360/numPetals)}deg)`;
+petalsContainer.appendChild(pFront);
+
+}
+
+
+/* DESTELLOS */
+
+const starContainer=document.getElementById('star-container');
+
+function createStar(){
+
+const star=document.createElement('div');
+
+star.className='star';
+
+const size=Math.random()*6+4;
+
+star.style.width=size+'px';
+star.style.height=size+'px';
+star.style.left=Math.random()*100+'%';
+
+const duration=3+Math.random()*5;
+
+star.style.setProperty('--d',duration+'s');
+
+starContainer.appendChild(star);
+
+setTimeout(()=>star.remove(),duration*1000);
+
+}
+
+setInterval(createStar,80);
+
+</script>
+
+</body>
+</html>
